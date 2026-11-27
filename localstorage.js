@@ -1,0 +1,1 @@
+const ranking = JSON.parse(localStorage.getItem("quizRanking")) || [];
