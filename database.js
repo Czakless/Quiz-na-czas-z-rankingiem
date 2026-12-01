@@ -1,3 +1,5 @@
+// Pytania wygenerwoane przez AI
+
 const pytania = [
   { tresc: "Jakie miasto jest stolicą Australii?", odpowiedzi: ["Sydney", "Melbourne", "Canberra", "Perth"], poprawna: 2 },
   { tresc: "Która planeta jest największa w Układzie Słonecznym?", odpowiedzi: ["Jowisz", "Saturn", "Neptun", "Ziemia"], poprawna: 0 },
