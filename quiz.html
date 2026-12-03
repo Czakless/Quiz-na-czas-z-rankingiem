@@ -15,15 +15,29 @@
                 <h1><strong>Quiz na czas</strong></h1>
             </div>
         </div>
+        <div class="row justify-content-center">
+            <div class="col-4 pt-5 text-primary text-center">
+                <p class="text-center">Gracz: <strong id="playerName"></strong></p>
+            </div>
+            <div class="col-4 pt-5 text-primary text-center">
+                <p class="text-center">Pytanie: <strong id="numberOfQuestion"></strong></p>
+            </div>
+        </div>
 
         <div class="row justify-content-center">
             <div class="col-12 col-md-6">
-                <p class="text-center">Gracz:<strong id="playerName"></strong></p>
-                <p>Czas: <strong id="timeLeft"></strong></p>
-                <div class="card p-4 text-center">
-                    <div class="justify-content-between mb-3">
-                        wyswietlanie pytan, 15s z paskiem, pasek niebieski, przycisk sprawdz
+                <div class="card p-4 text-center" id="questionForm">
+
+                    <div class="progress mb-3">
+                        <div id="timeLeft" class="progress-bar" style="width: 100%"></div>
                     </div>
+
+                    <h4 id="questionText" class="mb-4"></h4>
+                    <div id="answers"></div>
+
+                    <button id="checkBtn" class="btn btn-primary mt-2">Następne pytanie</button>
+                </div>
+                <div id="timeAlert"></div>
             </div>
         </div>
     </div>
