@@ -11,16 +11,18 @@ function startQuiz(user) {
     function startTimer() {
         clearInterval(timer);
         timeLeft = time_left;
-        $("#timeLeft").css("width", "100%").removeClass("bg-danger");
+        $("#timeLeft").css("width", "100%").removeClass("bg-warning bg-danger");
 
         timer = setInterval(function (){
             timeLeft--;
             $("#timeLeft").css("width", (timeLeft / time_left * 100) + "%");
 
             if(timeLeft <= 5){
-                $("#timeLeft").addClass("bg-danger");
+                $("#timeLeft").addClass("bg-warning");
             }
-
+            if (timeLeft <= 2){
+                $("#timeLeft").removeClass("bg-warning").addClass("bg-danger");
+            }            
             if(timeLeft <= 0){
                 clearInterval(timer);
                 $("#questionForm").addClass("d-none");
@@ -33,23 +35,44 @@ function startQuiz(user) {
         }, 1000);
     }
 
+    // Przejście do następnego pytania
+    function nextQuestion(){
+        current++;
+        showQuestion();
+        startTimer();
+    }
+
     // Przycisk Następne pytanie w alercie
-    
     $("#timeAlert").on("click", "#nextBtn", function (){
         $("#timeAlert").empty();
-        current++;
         $("#questionForm").removeClass("d-none");
-        showQuestion();
-        startTimer();
+        nextQuestion();
     });
 
-    // Przycisk Następne pytanie
-
+    // Przycisk Sprawdź
     $("#checkBtn").on("click", function (){
+        const selected = $("#answers button.active");
+
         clearInterval(timer);
-        current++;
-        showQuestion();
-        startTimer();
+        $("#checkBtn").prop("disabled", true);
+        $("#answers button").prop("disabled", true);
+
+        const correct = question[current].poprawna;
+
+        // Poprawna odp na zielono
+        $("#answers button").each(function (){
+            if($(this).attr("data-index") == correct){
+                $(this).removeClass("btn-outline-primary");
+                $(this).addClass("btn-success");
+            }
+        });
+
+        // Zła odp na czerwono
+        if(selected.attr("data-index") != correct){
+            selected.removeClass("btn-outline-primary").addClass("btn-danger");
+        }
+
+        setTimeout(nextQuestion, 2000);
     });
 
     startTimer();
@@ -99,6 +122,7 @@ function showQuestion(){
     $("#numberOfQuestion").text((current + 1) + "/10");
     $("#questionText").text(q.tresc);
     $("#answers").empty();
+    $("#checkBtn").prop("disabled", true);
 
     const order = drawOrder();
 
@@ -108,10 +132,12 @@ function showQuestion(){
 
         button.addClass("btn btn-outline-primary w-100 mb-2");
         button.text(q.odpowiedzi[index]);
+        button.attr("data-index", index);
 
         button.on("click", function (){
             $("#answers button").removeClass("active");
             $(this).addClass("active");
+            $("#checkBtn").prop("disabled", false);
         });
 
         $("#answers").append(button);
