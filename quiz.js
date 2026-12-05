@@ -5,8 +5,10 @@ const time_left = 15;
 function startQuiz(user) {
     let timeLeft = 0;
     let timer = 0;
+    let score = 0;
 
     $("#playerName").text(user);
+    $("#points").text(score);
 
     function startTimer() {
         clearInterval(timer);
@@ -38,9 +40,20 @@ function startQuiz(user) {
     // Przejście do następnego pytania
     function nextQuestion(){
         current++;
+        if(current >= question.length){
+            $("#points").empty();
+            $(".card").html("<h3>Koniec quizu!</h3></br><h5>Twój uzyskany wynik to " + score + '</h5></br><button id="endBtn" class="btn btn-primary mt-2">Zakończ</button>');
+            return;
+        }
         showQuestion();
         startTimer();
+        $("#points").text(score);
     }
+    // Przycisk Zakończ w card
+
+    $(".card").on("click", "#endBtn", function (){
+        window.location.href = "index.html"
+    });
 
     // Przycisk Następne pytanie w alercie
     $("#timeAlert").on("click", "#nextBtn", function (){
@@ -70,6 +83,8 @@ function startQuiz(user) {
         // Zła odp na czerwono
         if(selected.attr("data-index") != correct){
             selected.removeClass("btn-outline-primary").addClass("btn-danger");
+        }else{
+            score += 10 + timeLeft;
         }
 
         setTimeout(nextQuestion, 2000);
