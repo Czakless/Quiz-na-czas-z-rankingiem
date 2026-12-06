@@ -6,6 +6,8 @@ function startQuiz(user) {
     let timeLeft = 0;
     let timer = 0;
     let score = 0;
+    let correctCount = 0;
+    const results = [];
 
     $("#playerName").text(user);
     $("#points").text(score);
@@ -27,6 +29,7 @@ function startQuiz(user) {
             }            
             if(timeLeft <= 0){
                 clearInterval(timer);
+                results[current] = { q: question[current], choose: null, ok: false };
                 $("#questionForm").addClass("d-none");
                 $("#timeAlert").html(`
                     <div class="alert alert-danger mt-3 text-center">
@@ -60,8 +63,7 @@ function startQuiz(user) {
         current++;
         if(current >= question.length){
             saveScore(user, score);
-            $("#points").empty();
-            $(".card").html("<h3>Koniec quizu!</h3></br><h5>Twój uzyskany wynik to " + score + '</h5></br><button id="endBtn" class="btn btn-primary mt-2">Zakończ</button>');
+            showResultModal(score, correctCount, question.length, results);
             return;
         }
         showQuestion();
@@ -99,11 +101,14 @@ function startQuiz(user) {
             }
         });
 
-        // Zła odp na czerwono
+        // Zła odp na czerwono, dodawanie wyników do końca
         if(selected.attr("data-index") != correct){
             selected.removeClass("btn-outline-primary").addClass("btn-danger");
-        }else{
+            results[current] = { q: question[current], choose: selected.text(), ok: false };
+        } else {
             score += 10 + timeLeft;
+            correctCount++;
+            results[current] = { q: question[current], choose: selected.text(), ok: true };
         }
 
         setTimeout(nextQuestion, 2000);
