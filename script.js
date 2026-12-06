@@ -1,15 +1,29 @@
-// Sprawdzanie czy nazwa użytkownika nie jest pusta oraz przekierowywuje na quiz.html
+// Sprawdzanie czy nazwa użytkownika nie jest pusta, czy istnieje druga taka nazwa oraz przekierowwanie na quiz.html
 
 $("#addUser").click(function () {
     const user = $("#user").val().trim();
-
+    const ranking = JSON.parse(localStorage.getItem("quizRanking")) || [];
+    
     if (user.length === 0) {
+        $("label").eq(0).hide();
         $("#alertNullUser").html(`
-            <div class="alert alert-danger alert-dismissible" role="alert">
+            <div class="alert alert-danger alert-dismissible">
                 <div>Nazwa użytkownika nie może być pusta!</div>
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>`);
         return;
+    }
+
+    for(let i = 0; i < ranking.length; i++){
+        if (ranking[i].user.toLowerCase() === user.toLowerCase()) {
+            $("label").eq(0).hide();
+            $("#alertNullUser").html(`
+            <div class="alert alert-danger alert-dismissible">
+                <div>Taka nazwa użytkownika już istnieje!</div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>`);
+        return;
+        }
     }
 
     localStorage.setItem("User", user);
@@ -41,6 +55,7 @@ function showRanking(){
 
 $(function () {
     $('#playBtn').on('click', function () {
+        $("label").eq(0).show();
         $(this).addClass('d-none');
         $('#userForm').removeClass('d-none');
         $('#user').trigger('focus');
