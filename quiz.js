@@ -37,10 +37,29 @@ function startQuiz(user) {
         }, 1000);
     }
 
+    // Zapisywanie rankingu oraz sortowanie
+    function saveScore(user, score){
+        const ranking = JSON.parse(localStorage.getItem("quizRanking")) || [];
+
+        ranking.push({ user: user, score: score });
+        ranking.sort(function (a, b) {
+            if (a.score > b.score) {
+                return -1;
+            }
+            if (a.score < b.score) {
+                return 1;
+            }
+            return 0;
+        });
+
+        localStorage.setItem("quizRanking", JSON.stringify(ranking.slice(0, 5)));
+    }
+
     // Przejście do następnego pytania
     function nextQuestion(){
         current++;
         if(current >= question.length){
+            saveScore(user, score);
             $("#points").empty();
             $(".card").html("<h3>Koniec quizu!</h3></br><h5>Twój uzyskany wynik to " + score + '</h5></br><button id="endBtn" class="btn btn-primary mt-2">Zakończ</button>');
             return;
