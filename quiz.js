@@ -1,4 +1,4 @@
-// Ustawienie czasu oraz nzawy użytkownika
+// Ustawienie nazwy użytkownika
 
 const time_left = 15;
 
@@ -11,6 +11,8 @@ function startQuiz(user) {
 
     $("#playerName").text(user);
     $("#points").text(score);
+
+    // Pasek z czasem na pytanie
 
     function startTimer() {
         clearInterval(timer);
@@ -41,6 +43,7 @@ function startQuiz(user) {
     }
 
     // Zapisywanie rankingu oraz sortowanie
+
     function saveScore(user, score){
         const ranking = JSON.parse(localStorage.getItem("quizRanking")) || [];
 
@@ -59,6 +62,7 @@ function startQuiz(user) {
     }
 
     // Przejście do następnego pytania
+
     function nextQuestion(){
         current++;
         if(current >= question.length){
@@ -70,13 +74,14 @@ function startQuiz(user) {
         startTimer();
         $("#points").text(score);
     }
-    // Przycisk Zakończ w card
+    // Przycisk Wróć w ekranie końcowym
 
     $(".card").on("click", "#endBtn", function (){
         window.location.href = "index.html"
     });
 
     // Przycisk Następne pytanie w alercie
+
     $("#timeAlert").on("click", "#nextBtn", function (){
         $("#timeAlert").empty();
         $("#questionForm").removeClass("d-none");
@@ -84,6 +89,7 @@ function startQuiz(user) {
     });
 
     // Przycisk Sprawdź
+
     $("#checkBtn").on("click", function (){
         const selected = $("#answers button.active");
 
@@ -91,9 +97,10 @@ function startQuiz(user) {
         $("#checkBtn").prop("disabled", true);
         $("#answers button").prop("disabled", true);
 
-        const correct = question[current].poprawna;
+        const correct = question[current].data_correct;
 
-        // Poprawna odp na zielono
+        // Poprawna odpowiedź na zielono
+
         $("#answers button").each(function (){
             if($(this).attr("data-index") == correct){
                 $(this).removeClass("btn-outline-primary");
@@ -101,7 +108,8 @@ function startQuiz(user) {
             }
         });
 
-        // Zła odp na czerwono, dodawanie wyników do końca
+        // Zła odpowiedź na czerwono, dodawanie wyników do końca
+
         if(selected.attr("data-index") != correct){
             selected.removeClass("btn-outline-primary").addClass("btn-danger");
             results[current] = { q: question[current], choose: selected.text(), ok: false };
@@ -124,8 +132,8 @@ function drawQuestions(count){
     const drawn = [];
 
     while(drawn.length < count){
-        const index = Math.floor(Math.random() * pytania.length);
-        const item = pytania[index];
+        const index = Math.floor(Math.random() * data_questions.length);
+        const item = data_questions[index];
 
         if(!drawn.includes(item)){
             drawn.push(item);
@@ -154,12 +162,13 @@ function drawOrder(){
 const question = drawQuestions(10);
 let current = 0;
 
+// Wyświetlenie pytania oraz odpowiedzi
 
 function showQuestion(){
     const q = question[current];
 
     $("#numberOfQuestion").text((current + 1) + "/10");
-    $("#questionText").text(q.tresc);
+    $("#questionText").text(q.data_text);
     $("#answers").empty();
     $("#checkBtn").prop("disabled", true);
 
@@ -170,7 +179,7 @@ function showQuestion(){
         const button = $("<button></button>");
 
         button.addClass("btn btn-outline-primary w-100 mb-2");
-        button.text(q.odpowiedzi[index]);
+        button.text(q.data_answers[index]);
         button.attr("data-index", index);
 
         button.on("click", function (){

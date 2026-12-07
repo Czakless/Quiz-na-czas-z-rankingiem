@@ -1,9 +1,9 @@
-// Sprawdzanie czy nazwa użytkownika nie jest pusta, czy istnieje druga taka nazwa oraz przekierowwanie na quiz.html
+// Walidacja czy nazwa użytkownika jest wypełniona, Walidacja czy nazwa użytkownika się nie powtarza, Przekierowanie na quiz.html
 
 $("#addUser").click(function () {
     const user = $("#user").val().trim();
     const ranking = JSON.parse(localStorage.getItem("quizRanking")) || [];
-    
+
     if (user.length === 0) {
         $("label").eq(0).hide();
         $("#alertNullUser").html(`
@@ -51,7 +51,7 @@ function showRanking(){
     }
 }
 
-// Logika do przycisku graj
+// Logika przycisku Zagraj
 
 $(function () {
     $('#playBtn').on('click', function () {

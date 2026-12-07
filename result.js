@@ -1,4 +1,4 @@
-// Wyświetlanie końca, pytań i odpowiedzi z listą i możliwością przwijania
+// Wyświetlanie ekranu końcowego, Wyświetlanie poprawnych i błędnych pytań z odpowiedziami jako lista oraz możliwość przwijania
 
 function showResultModal(score, correctCount, total, results){
     $("#resultScore").text(score);
@@ -13,7 +13,7 @@ function showResultModal(score, correctCount, total, results){
         const r = results[i];
         const item = $("<li></li>").addClass("list-group-item");
 
-        item.append($("<div></div>").css("font-weight", "bold").text((i + 1) + ". " + r.q.tresc));
+        item.append($("<div></div>").css("font-weight", "bold").text((i + 1) + ". " + r.q.data_text));
 
         if(r.ok){
             item.addClass("list-group-item-success");
@@ -28,7 +28,7 @@ function showResultModal(score, correctCount, total, results){
                 yours = r.choose;
             }
             item.append($("<div></div>").text("Twoja odpowiedź: " + yours));
-            item.append($("<div></div>").css("font-weight", "bold").text("Poprawna odpowiedź: " + r.q.odpowiedzi[r.q.poprawna]));
+            item.append($("<div></div>").css("font-weight", "bold").text("Poprawna odpowiedź: " + r.q.data_answers[r.q.data_correct]));
         }
 
         list.append(item);

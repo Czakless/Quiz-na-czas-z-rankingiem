@@ -9,39 +9,37 @@
 </head>
 <body class="bg-primary-subtle">
 
-    <div class="container">
-        <div class="row">
-            <div class="col-12 pt-5 text-primary text-center">
-                <h1><strong>Quiz na czas</strong></h1>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-4 bg-primary-border-subtle text-emphasis text-center"></div>
+    <div class="container min-vh-100 d-flex flex-column justify-content-center py-4">
 
-            <div class="col-4 bg-primary-border-subtle min-vh-100 text-emphasis text-center d-flex align-items-center justify-content-center">
-                <button type="button" id="playBtn" class="btn btn-primary btn-lg">Zagraj</button>
-                <div id="userForm" class="d-none w-100">
-                    <label for="user" class="form-label">Wprowadź nazwę użytkownika</label>
-                    <div id="alertNullUser"></div>
-                    <input type="text" id="user" class="form-control mb-2">
-                    <button id="addUser" class="btn btn-primary">Wprowadź</button>
+        <h1 class="text-center text-primary fw-bold mb-4">Quiz na czas</h1>
+
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-6 col-lg-5">
+                <div class="card shadow h-80">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h5>🏆 Ranking</h5>
+                    </div>
+                    <ol id="ranking" class="list-group list-group-flush list-group-numbered"></ol>
+                </div>
+                <div class="card shadow h-20 mt-3">
+                    <div class="card-body p-4 d-flex flex-column justify-content-center text-center">
+                        <button type="button" id="playBtn" class="btn btn-primary btn-lg">Zagraj</button>
+
+                        <div id="userForm" class="d-none">
+                            <label for="user" class="form-label fw-semibold">Wprowadź nazwę użytkownika</label>
+                            <div id="alertNullUser"></div>
+                            <input type="text" id="user" class="form-control mb-3" placeholder="Twoja nazwa">
+                            <button id="addUser" class="btn btn-primary w-100">Wprowadź</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="col-4 text-primary text-center">
-                <h3>Ranking</h3>
-                <ol id="ranking" class="list-group list-group-numbered"></ol>
-            </div>
+
         </div>
-        <div id="quizView" class="row justify-content-center d-none"></div>
     </div>
 
-
-
-
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    <script src="localstorage.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
